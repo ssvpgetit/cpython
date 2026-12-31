@@ -287,6 +287,10 @@ Interpreter objects
 
       Run the given source code in the interpreter (in the current thread).
 
+      If *code* fails to compile, this method raises the resulting exception
+      (such as :exc:`SyntaxError`) directly.  :exc:`ExecutionFailed` indicates
+      that *code* raised an uncaught exception while running.
+
    .. method:: call(callable, /, *args, **kwargs)
 
       Return the result of running the given function in the
