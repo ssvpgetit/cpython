@@ -1041,9 +1041,15 @@ To avoid interfering with the expected operation of the generator expression
 itself, ``yield`` and ``yield from`` expressions are prohibited inside
 the implicitly nested scope.
 
-If a generator expression contains either :keyword:`!async for`
-clauses or :keyword:`await` expressions it is called an
-:dfn:`asynchronous generator expression`.
+A generator expression is an :dfn:`asynchronous generator expression` if
+it has an :keyword:`!async for` clause of its own or if its implicitly
+nested scope contains an :keyword:`await` expression or an asynchronous
+list, set, or dictionary comprehension.
+The iterable expression in the leftmost :keyword:`!for` clause is evaluated
+in the enclosing scope, even for a nested generator expression.
+The body of a nested generator expression has its own scope, so merely
+yielding an asynchronous generator iterator does not make the outer
+generator expression asynchronous.
 An asynchronous generator expression returns a new
 :term:`asynchronous generator iterator`, which is an
 :ref:`asynchronous iterator <async-iterators>`.
